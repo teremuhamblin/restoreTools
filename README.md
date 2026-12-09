@@ -1,69 +1,108 @@
+<div align="center">
+
 # restoreTools
-* **Pour Android**
+
+### Récupérez et convertissez des données Android à partir de sauvegardes
+
+**Une boîte à outils en ligne de commande pour extraire des bases de données Android et les convertir en fichiers XML compatibles avec des applications de restauration.**
+
+![Version](https://img.shields.io/badge/version-1.7-2563EB?style=for-the-badge)
+![Statut](https://img.shields.io/badge/statut-stable-15803D?style=for-the-badge)
+![Plateforme](https://img.shields.io/badge/plateforme-Android-166534?style=for-the-badge)
+
+[Présentation](#présentation) · [Fonctionnalités](#fonctionnalités) · [Outils](#outils) · [Prérequis](#prérequis) · [Guide-dutilisation](#guide-dutilisation) · [Structure-du-projet](#structure-du-projet) · [Licence](#licence)
+
+</div>
 
 ---
-
-![Version](https://img.shields.io/badge/version-1.7-blue)
-![Statut](https://img.shields.io/badge/statut-stable-darkgreen)
-![Plateforme](https://img.shields.io/badge/plateforme-Android-darkgreen)
-
----
-
-**restoreTools** est une suite d'utilitaires en ligne de commande. Elle convertit les bases de données Android (SMS/MMS, contacts et journaux d'appels) en fichiers XML. Les applications de sauvegarde et de restauration courantes savent lire ces fichiers.
 
 ## Sommaire
 
+- [Présentation](#présentation)
 - [Fonctionnalités](#fonctionnalités)
-- [Composants](#composants)
+- [Outils](#outils)
 - [Prérequis](#prérequis)
-- [Utilisation](#utilisation)
+- [Guide d’utilisation](#guide-dutilisation)
+  - [Extraire les bases de données](#1-extraire-les-bases-de-données)
+  - [Convertir le journal d’appels](#2-convertir-le-journal-dappels)
+  - [Convertir les SMS et MMS](#3-convertir-les-sms-et-mms)
+- [Bonnes pratiques](#bonnes-pratiques)
 - [Structure du projet](#structure-du-projet)
 - [Licence](#licence)
 
+## Présentation
+
+**restoreTools** regroupe des utilitaires en ligne de commande dédiés à la récupération de données Android. La suite permet d’extraire des bases de données depuis des images de sauvegarde, puis de convertir les données de contacts/journaux d’appels et de SMS/MMS en fichiers XML destinés à des applications de restauration compatibles.
+
+> [!NOTE]
+> Les noms et arguments des commandes ci-dessous sont donnés à titre indicatif. Ils peuvent varier selon votre installation et la version des outils disponibles.
+
 ## Fonctionnalités
 
-- Extraction d'images de systèmes de fichiers YAFFS (sauvegardes de recovery).
-- Recherche des bases SMS et contacts dans une image brute.
-- Conversion de `contacts2.db` en journal d'appels XML.
-- Conversion de `mmssms.db` en journal de SMS XML.
+- 🧩 Extraction de contenu depuis des images de systèmes de fichiers **YAFFS** (notamment des sauvegardes de recovery).
+- 🔎 Recherche des bases de données de contacts et de SMS dans une image brute.
+- ☎️ Conversion de `contacts2.db` en fichier XML de journal d’appels.
+- 💬 Conversion de `mmssms.db` en fichier XML de messages SMS/MMS.
 
-## Composants
+## Outils
 
-| Outil | Entrée | Sortie | Application cible |
-|---|---|---|---|
-| `extract` | Image YAFFS / image brute | Bases `contacts2.db`, `mmssms.db` | n/a |
-| `callog2xml` | `contacts2.db` | Journal d'appels XML | [Call Logs Backup & Restore](http://goo.gl/MOKKJ) |
-| `mmssms2xml` | `mmssms.db` | Journal de SMS XML | [SMS Backup & Restore](http://goo.gl/ZO5cy) |
+| Outil | Donnée d’entrée | Résultat | Application de restauration indiquée |
+|:--|:--|:--|:--|
+| `extract` | Image YAFFS ou image brute | Bases `contacts2.db` et `mmssms.db` recherchées/extraites | — |
+| `callog2xml` | `contacts2.db` | Journal d’appels au format XML | [Call Logs Backup & Restore](http://goo.gl/MOKKJ) |
+| `mmssms2xml` | `mmssms.db` | Messages au format XML | [SMS Backup & Restore](http://goo.gl/ZO5cy) |
 
 ## Prérequis
 
-- Une sauvegarde de recovery ou les bases de données Android à convertir.
-- Un accès à la carte SD (ou au stockage) du téléphone cible.
-- L'application de restauration correspondante, installée sur le téléphone.
+Avant de commencer, prévoyez :
 
-## Utilisation
+- 📦 une sauvegarde de recovery ou les bases de données Android à convertir ;
+- 💻 un environnement dans lequel les outils `extract`, `callog2xml` et/ou `mmssms2xml` sont disponibles ;
+- 📱 un accès au stockage du téléphone cible ;
+- ✅ l’application de restauration correspondante, installée sur ce téléphone.
+
+## Guide d’utilisation
+
+Le parcours général est le suivant : **image de sauvegarde → bases de données → fichiers XML → restauration sur l’appareil**.
 
 ### 1. Extraire les bases de données
+
+Si vous disposez d’une image de sauvegarde, lancez l’outil d’extraction :
 
 ```bash
 extract <image_sauvegarde>
 ```
 
-L'outil extrait le contenu de l'image YAFFS, ou y recherche les bases de contacts et de SMS.
+Selon le type d’image, l’outil extrait le contenu YAFFS ou recherche les bases de données de contacts et de SMS/MMS.
 
-### 2. Restaurer le journal d'appels
+### 2. Convertir le journal d’appels
 
-1. Convertir la base : `callog2xml contacts2.db`
-2. Copier le fichier XML généré sur la carte SD du téléphone.
-3. Lancer *Call Logs Backup & Restore* et restaurer le journal.
+À partir de `contacts2.db`, générez le fichier XML :
 
-### 3. Restaurer les SMS
+```bash
+callog2xml contacts2.db
+```
 
-1. Convertir la base : `mmssms2xml mmssms.db`
-2. Copier le fichier XML généré sur la carte SD du téléphone.
-3. Lancer *SMS Backup & Restore* et restaurer les messages.
+Copiez ensuite le fichier XML généré dans un emplacement accessible sur le téléphone. Ouvrez **Call Logs Backup & Restore**, puis lancez la restauration depuis l’application.
 
-> Les noms et arguments des commandes ci-dessus sont indicatifs. Adaptez-les à votre installation.
+### 3. Convertir les SMS et MMS
+
+À partir de `mmssms.db`, générez le fichier XML :
+
+```bash
+mmssms2xml mmssms.db
+```
+
+Copiez ensuite le fichier XML généré dans un emplacement accessible sur le téléphone. Ouvrez **SMS Backup & Restore**, puis lancez la restauration depuis l’application.
+
+> ⚠️ Le nom et le chemin du fichier XML de sortie dépendent de l’outil et de votre installation. Vérifiez le résultat de la commande avant de le transférer.
+
+## Bonnes pratiques
+
+- 🔒 Manipulez les sauvegardes et fichiers XML avec précaution : ils peuvent contenir des données personnelles.
+- 🗂️ Conservez une copie intacte de la sauvegarde et des bases d’origine avant toute conversion.
+- 🔍 Vérifiez que l’application cible prend en charge le format XML produit avant de lancer une restauration.
+- 🧪 Si possible, testez la procédure sur une copie de vos données.
 
 ## Structure du projet
 
@@ -94,4 +133,4 @@ restoreTools/
 
 Copyright (C) 2012 Lev Shamardin.
 
-**restoreTools pour Android — v1.7 stable**
+**restoreTools pour Android · version 1.7 · stable**
