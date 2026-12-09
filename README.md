@@ -1,8 +1,13 @@
-# restoreTools pour Android
+# restoreTools
+* **Pour Android**
+
+---
 
 ![Version](https://img.shields.io/badge/version-1.7-blue)
-![Statut](https://img.shields.io/badge/statut-stable-brightgreen)
-![Plateforme](https://img.shields.io/badge/plateforme-Android-3DDC84)
+![Statut](https://img.shields.io/badge/statut-stable-darkgreen)
+![Plateforme](https://img.shields.io/badge/plateforme-Android-darkgreen)
+
+---
 
 **restoreTools** est une suite d'utilitaires en ligne de commande. Elle convertit les bases de données Android (SMS/MMS, contacts et journaux d'appels) en fichiers XML. Les applications de sauvegarde et de restauration courantes savent lire ces fichiers.
 
