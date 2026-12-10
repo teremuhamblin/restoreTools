@@ -1,0 +1,54 @@
+name: Signaler un bug
+
+description: Signaler un problème reproductible sans données personnelles
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **N’ajoutez aucune sauvegarde Android, base de données réelle, capture contenant des données personnelles, XML réel ni secret.** Les commandes du README sont indicatives et les outils ne sont pas encore implémentés.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: Décrivez le problème avec des exemples fictifs uniquement.
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Composant concerné
+      description: Par exemple README, documentation ou workflow GitHub Actions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Étapes de reproduction
+      description: Utilisez uniquement des valeurs et fichiers synthétiques.
+      placeholder: |
+        1. Préparer un exemple synthétique...
+        2. Exécuter...
+        3. Observer...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Résultat attendu
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Résultat observé
+      description: Retirez toute donnée personnelle, chemin privé, jeton ou secret.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Vérification de confidentialité
+      options:
+        - label: Je confirme que le signalement ne contient pas de données personnelles, sauvegardes réelles, bases réelles ni secrets.
+          required: true
