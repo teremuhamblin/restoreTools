@@ -131,6 +131,6 @@ restoreTools/
 
 ## Licence
 
-Copyright (C) 2012 Lev Shamardin.
+Copyright (C) 2026 TheMadDoG.tmdg.
 
 **restoreTools pour Android · version 1.7 · stable**
