@@ -1,5 +1,5 @@
 # restoreTools
-## v1.7 Stable
+* **v1.7 Stable**
 
 <div align="center">
 
