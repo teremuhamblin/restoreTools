@@ -1,0 +1,24 @@
+name: Vérifications du dépôt
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: repository-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  structure-and-privacy:
+    name: Structure et confidentialité
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Vérifier la structure documentée et les règles de confidentialité
+        run: bash .github/scripts/check-repository.sh
