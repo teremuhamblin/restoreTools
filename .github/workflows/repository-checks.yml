@@ -19,6 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le dépôt
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Vérifier la structure documentée et les règles de confidentialité
         run: bash .github/scripts/check-repository.sh
