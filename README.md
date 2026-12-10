@@ -7,9 +7,13 @@
 
 **Une boîte à outils en ligne de commande pour extraire des bases de données Android et les convertir en fichiers XML compatibles avec des applications de restauration.**
 
+---
+
 ![Version](https://img.shields.io/badge/version-1.7-2563EB?style=for-the-badge)
 ![Statut](https://img.shields.io/badge/statut-stable-15803D?style=for-the-badge)
 ![Plateforme](https://img.shields.io/badge/plateforme-Android-166534?style=for-the-badge)
+
+---
 
 [Présentation](#présentation) · [Fonctionnalités](#fonctionnalités) · [Outils](#outils) · [Prérequis](#prérequis) · [Guide-dutilisation](#guide-dutilisation) · [Structure-du-projet](#structure-du-projet) · [Licence](#licence)
 
