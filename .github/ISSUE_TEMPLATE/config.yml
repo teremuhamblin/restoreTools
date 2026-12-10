@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Aide et documentation
+    url: https://github.com/teremuhamblin/restoreTools/blob/main/.github/SUPPORT.md
+    about: Consultez les consignes d’aide avant d’ouvrir une issue.
+  - name: Signalement privé de sécurité
+    url: https://github.com/teremuhamblin/restoreTools/security/advisories/new
+    about: Pour une vulnérabilité, n’utilisez pas les issues publiques. Si la divulgation privée est indisponible, consultez SECURITY.md.
